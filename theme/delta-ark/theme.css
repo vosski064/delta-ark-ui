@@ -1,0 +1,767 @@
+/* ============================================================================
+ * DELTA // Ark-Zero — 555 Delta × Zero-One Ark-Zero 融合暗黑终端主题
+ * ----------------------------------------------------------------------------
+ *   - 骨架：假面骑士 555 Delta（银白光子血液 / Δ 几何秩序 / 钛银冷金属质感）
+ *   - 基调：假面骑士 Zero-One Ark-Zero（极致深渊黑 / 冷钢灰装甲切角 / 奇点猩红核心）
+ *   - 动态：猩红奇点 × 冷钢星云漂移 + 上升银白光子/猩红恶意余烬 + 护目镜微扫描线
+ *   - 数据流：双流字符雨由 preload.js 按 data-delta-theme="delta-ark" 渲染
+ * ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+ * 0. 画布底与大气动态层
+ * ------------------------------------------------------------------------- */
+html {
+  background-color: #E8ECF2;
+  --ark-crimson: 255, 30, 60;
+  --ark-crimson-deep: 154, 0, 25;
+  --delta-photon: 210, 232, 255;
+  --ark-steel: 168, 182, 204;
+}
+html:has(body[data-ds-dark-theme]) {
+  background-color: #030305;
+}
+
+body {
+  background: transparent !important;
+  --dsh-delta-ark: 1;
+}
+
+/* 亮色背景层：Smart Brain 钛白冷装甲 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(76% 48% at 62% 12%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 60%),
+    radial-gradient(52% 30% at 88% 88%, rgba(201, 10, 40, 0.08) 0%, rgba(201, 10, 40, 0) 66%),
+    linear-gradient(180deg, #F3F5F9 0%, #E7ECF3 52%, #DCE3EE 100%);
+}
+
+/* 亮色动态微光层 */
+body::after {
+  content: "";
+  position: fixed;
+  inset: -10% -14%;
+  z-index: -2;
+  pointer-events: none;
+  opacity: 0.45;
+  background:
+    radial-gradient(40% 30% at 22% 28%, rgba(160, 182, 212, 0.25) 0%, rgba(160, 182, 212, 0) 64%),
+    radial-gradient(32% 26% at 78% 24%, rgba(201, 10, 40, 0.09) 0%, rgba(201, 10, 40, 0) 68%);
+}
+
+/* 暗色背景层：极致深渊黑 + Ark-Zero 奇点猩红耀斑 + Delta 银蓝光子地平线 */
+html:has(body[data-ds-dark-theme]) body::before {
+  background:
+    radial-gradient(72% 14% at 50% 54%, rgba(196, 224, 255, 0.14) 0%, rgba(196, 224, 255, 0) 72%),
+    radial-gradient(64% 40% at 66% 14%, rgba(235, 18, 50, 0.34) 0%, rgba(235, 18, 50, 0) 64%),
+    linear-gradient(180deg, #030305 0%, #080A0F 28%, #26070F 52%, #0B0D12 64%, #030305 100%);
+  z-index: -3 !important;
+}
+
+/* 暗色大气星云：深渊暗红 × 冷钢雾气（静态低开销，避免大面积 GPU 纹理重绘引发卡顿） */
+html:has(body[data-ds-dark-theme]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2 !important;
+  pointer-events: none;
+  opacity: 0.62;
+  background:
+    radial-gradient(38% 30% at 24% 30%, rgba(255, 24, 56, 0.24) 0%, rgba(255, 24, 56, 0) 64%),
+    radial-gradient(34% 26% at 76% 24%, rgba(176, 198, 228, 0.12) 0%, rgba(176, 198, 228, 0) 66%),
+    radial-gradient(46% 36% at 56% 84%, rgba(150, 0, 26, 0.20) 0%, rgba(150, 0, 26, 0) 68%),
+    radial-gradient(28% 20% at 14% 72%, rgba(210, 228, 252, 0.09) 0%, rgba(210, 228, 252, 0) 70%);
+}
+
+/* 彻底移除全屏 background-position 动画与顶层 z-index 扫描线遮罩，杜绝主线程每帧全屏重绘卡顿 */
+html::before,
+html::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 纯 CSS 即时隐藏宿主原生侧栏 HARNESS 品牌块，杜绝切换/折叠或重渲染时闪出红晕重影 */
+[class*="sidebarCol"] [class*="logoRow"] [class*="brand"],
+[class*="sidebarCol"] [class*="brandIdentity"],
+[class*="sidebarCol"] [class*="brandName"],
+[class*="sidebarCol"] [class*="brandMark"] {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 1. 亮色模式：Smart Brain 钛白装甲 + 曜石墨字 + 奇点猩红点缀
+ * ------------------------------------------------------------------------- */
+body {
+  /* 背景 / 表面 */
+  --dsw-alias-bg-base: rgba(238, 241, 246, 0.74) !important;
+  --dsw-alias-bg-layer-1: rgba(244, 247, 251, 0.76) !important;
+  --dsw-alias-bg-layer-2: rgba(248, 250, 253, 0.82) !important;
+  --dsw-alias-bg-layer-3: rgba(255, 255, 255, 0.90) !important;
+  --dsw-alias-bg-module-platform: rgba(236, 240, 247, 0.76) !important;
+  --dsw-alias-bg-multi-select: rgba(236, 240, 247, 0.80) !important;
+  --dsw-alias-bg-overlay: rgba(246, 248, 252, 0.97) !important;
+  --dsw-alias-bg-skeleton: rgba(10, 13, 20, 0.06) !important;
+  --dsw-alias-bg-mask-1: rgba(4, 5, 8, 0.28) !important;
+  --dsw-alias-bg-mask-2: rgba(4, 5, 8, 0.14) !important;
+  --dsw-alias-bg-mask-3: rgba(4, 5, 8, 0.52) !important;
+  --dsw-alias-bg-mask-photo: rgba(4, 5, 8, 0.90) !important;
+  --dsw-alias-bg-mask-drop: rgba(240, 244, 250, 0.76) !important;
+  --dsw-alias-bg-document-selection: rgba(201, 10, 40, 0.22) !important;
+
+  /* 侧栏 / 输入框 / 菜单 */
+  --dsw-specific-sidebar-fill: rgba(235, 239, 246, 0.68) !important;
+  --dsw-specific-selector: rgba(232, 237, 245, 0.78) !important;
+  --dsw-specific-bubble: rgba(255, 255, 255, 0.82) !important;
+  --dsw-specific-bubble-highlight: rgba(201, 10, 40, 0.10) !important;
+  --dsw-specific-input-major: rgba(255, 255, 255, 0.82) !important;
+  --dsw-specific-tip: rgba(232, 236, 244, 0.84) !important;
+  --dsw-specific-menu: rgba(246, 248, 252, 0.94) !important;
+  --dsw-menu-surface-fill: rgba(246, 248, 252, 0.94) !important;
+
+  /* 文字 */
+  --dsw-alias-label-primary: #0A0D14 !important;
+  --dsw-alias-label-primary-bluish: #0A0D14 !important;
+  --dsw-alias-label-primary-dimmed: #1A202E !important;
+  --dsw-alias-label-primary-foreground: #FFFFFF !important;
+  --dsw-alias-label-primary-inverted: #F4F7FC !important;
+  --dsw-alias-label-secondary: #343C4D !important;
+  --dsw-alias-label-tertiary: #556074 !important;
+  --dsw-alias-label-caption: #6E788C !important;
+  --dsw-alias-label-dimmed: #99A3B5 !important;
+  --dsw-alias-label-document-preview: #181E2C !important;
+  --dsw-alias-label-shimmer: rgba(10, 13, 20, 0.28) !important;
+
+  /* 边框 */
+  --dsw-alias-border-inverted: rgba(255, 255, 255, 0.6) !important;
+  --dsw-alias-border-inverted2: rgba(255, 255, 255, 0.48) !important;
+  --dsw-alias-border-l1: rgba(14, 18, 28, 0.09) !important;
+  --dsw-alias-border-l2: rgba(14, 18, 28, 0.16) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgba(14, 18, 28, 0.16) !important;
+  --dsw-alias-border-l3: rgba(14, 18, 28, 0.24) !important;
+  --dsw-alias-border-l4: rgba(201, 10, 40, 0.34) !important;
+
+  /* 强调色：曜石黑 + 猩红 */
+  --dsw-alias-brand-primary: #0F131C !important;
+  --dsw-alias-brand-primary-invert: #0F131C !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #C90A28 !important;
+  --dsw-alias-brand-text: #B80824 !important;
+  --dsw-alias-link: #C90A28 !important;
+  --dsw-alias-state-business-primary: #C90A28 !important;
+  --dsw-alias-state-business-tertiary: rgba(201, 10, 40, 0.12) !important;
+  --dsw-alias-button-primary-fill: #0F131C !important;
+  --dsw-alias-button-primary-hover: #222938 !important;
+  --dsw-alias-button-primary-dimmed: rgba(15, 19, 28, 0.72) !important;
+  --dsw-alias-button-info-fill: #C90A28 !important;
+  --dsw-alias-button-info-hover: #E01635 !important;
+  --dsw-alias-button-contrast-fill: #0A0D14 !important;
+  --dsw-alias-button-elevated-fill: rgba(255, 255, 255, 0.88) !important;
+  --dsw-alias-button-floating-fill: rgba(255, 255, 255, 0.80) !important;
+  --dsw-alias-button-floating-hover: rgba(246, 248, 252, 0.96) !important;
+  --dsw-alias-button-ghost-active-border: rgba(201, 10, 40, 0.48) !important;
+  --dsw-alias-button-ghost-active-fill: rgba(201, 10, 40, 0.10) !important;
+  --dsw-alias-button-ghost-active-hover: rgba(201, 10, 40, 0.16) !important;
+  --dsw-focus-ring-color: #C90A28 !important;
+
+  /* 交互态 */
+  --dsw-alias-interactive-bg-hover: rgba(14, 18, 28, 0.07) !important;
+  --dsw-alias-interactive-bg-active: rgba(14, 18, 28, 0.12) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgba(201, 10, 40, 0.12) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgba(201, 10, 40, 0.16) !important;
+  --dsw-alias-interactive-bg-hover-solid: rgba(226, 231, 240, 0.92) !important;
+
+  /* 状态色 */
+  --dsw-alias-state-error-primary: #B80824 !important;
+  --dsw-alias-state-error-secondary: #D92B45 !important;
+  --dsw-alias-state-success-primary: #0E8758 !important;
+  --dsw-alias-state-success-secondary: #2CB57E !important;
+  --dsw-alias-state-success-tertiary: rgba(44, 181, 126, 0.16) !important;
+  --dsw-alias-state-warn-primary: #C47A12 !important;
+  --dsw-alias-state-warn-secondary: #E09A2C !important;
+  --dsw-alias-state-warn-label: #9E5E08 !important;
+  --dsw-alias-state-warn-tertiary: rgba(196, 122, 18, 0.16) !important;
+  --dsw-alias-state-idle-primary: #828DA0 !important;
+
+  /* Markdown / 代码块 / diff */
+  --dsw-alias-markdown-code-block: rgba(255, 255, 255, 0.78) !important;
+  --dsw-alias-markdown-code-block-banner: rgba(232, 236, 244, 0.92) !important;
+  --dsw-alias-markdown-inline-code: rgba(201, 10, 40, 0.09) !important;
+  --dsw-alias-markdown-code-segment-selected: rgba(255, 255, 255, 0.9) !important;
+  --dsw-alias-markdown-code-segment-unselected: rgba(232, 236, 244, 0.7) !important;
+  --dsw-alias-markdown-citation: rgba(232, 236, 244, 0.85) !important;
+  --dsw-alias-markdown-placeholder: rgba(255, 255, 255, 0.6) !important;
+  --dsw-alias-markdown-tag: rgba(201, 10, 40, 0.10) !important;
+  --dsw-alias-code-diff-added: rgba(14, 135, 88, 0.12) !important;
+  --dsw-alias-code-diff-deleted: rgba(201, 10, 40, 0.12) !important;
+  --dsw-alias-file-diff-added-bg: rgba(44, 181, 126, 0.16) !important;
+  --dsw-alias-file-diff-added-gutter: rgba(44, 181, 126, 0.10) !important;
+  --dsw-alias-file-diff-added-marker: #0E8758 !important;
+  --dsw-alias-file-diff-deleted-bg: rgba(201, 10, 40, 0.14) !important;
+  --dsw-alias-file-diff-deleted-gutter: rgba(201, 10, 40, 0.09) !important;
+  --dsw-alias-file-diff-deleted-marker: #B80824 !important;
+
+  /* 菜单 / 滚动条 / 提示 / toast */
+  --dsw-alias-menu-icon: #1F2636 !important;
+  --dsw-alias-menu-group-header-fill: rgba(244, 247, 252, 0.96) !important;
+  --dsw-alias-scrollbar-bg-l1: rgba(14, 18, 28, 0.18) !important;
+  --dsw-alias-scrollbar-bg-l2: rgba(14, 18, 28, 0.25) !important;
+  --dsw-alias-scrollbar-hover-l1: rgba(201, 10, 40, 0.34) !important;
+  --dsw-alias-scrollbar-hover-l2: rgba(201, 10, 40, 0.44) !important;
+  --dsw-alias-toast-bg: #0A0D14 !important;
+  --dsw-alias-toast-label: #F4F7FC !important;
+  --dsw-alias-tooltip-bg: #0A0D14 !important;
+  --dsw-alias-tooltip-key-bg: rgba(255, 255, 255, 0.18) !important;
+  --dsw-alias-switch-thumb: #FFFFFF !important;
+  --dsw-alias-turn-trigger-bg: rgba(255, 255, 255, 0.80) !important;
+  --dsw-alias-turn-trigger-bg-hover: rgba(238, 242, 248, 0.94) !important;
+
+  /* static 阶梯（冷钢钛灰） */
+  --dsw-static-neutral-bluish-00: #FFFFFF !important;
+  --dsw-static-neutral-bluish-1000: #0A0D14 !important;
+  --dsw-static-neutral-bluish-950: #10141E !important;
+  --dsw-static-neutral-bluish-900: #181E2C !important;
+  --dsw-static-neutral-bluish-50: #F4F7FC !important;
+  --dsw-static-neutral-bluish-60: #ECEFF6 !important;
+  --dsw-static-neutral-bluish-75: #E2E6F0 !important;
+  --dsw-static-neutral-bluish-100: #D5DCE8 !important;
+  --dsw-static-neutral-bluish-150: #C4CDD9 !important;
+  --dsw-static-neutral-bluish-200: #B0BACC !important;
+  --dsw-static-neutral-bluish-300: #96A2B8 !important;
+  --dsw-static-neutral-bluish-400: #7B889E !important;
+  --dsw-static-neutral-bluish-500: #637086 !important;
+  --dsw-static-neutral-bluish-600: #4C576C !important;
+  --dsw-static-neutral-bluish-700: #394254 !important;
+  --dsw-static-neutral-bluish-750: #2C3444 !important;
+  --dsw-static-neutral-bluish-800: #222938 !important;
+  --dsw-static-neutral-bluish-850: #1A202D !important;
+  --dsw-static-neutral-bluish-875: #141924 !important;
+  --dsw-static-deepseek-400: #E0203E !important;
+  --dsw-static-deepseek-450: #C90A28 !important;
+  --dsw-static-deepseek-500: #B00822 !important;
+  --dsw-static-deepseek-600: #8C061B !important;
+
+  /* shiki 语法色（亮色） */
+  --shiki-token-constant: #164C82 !important;
+  --shiki-token-string: #0D7A52 !important;
+  --shiki-token-comment: #6E788C !important;
+  --shiki-token-keyword: #B80824 !important;
+  --shiki-token-parameter: #995812 !important;
+  --shiki-token-function: #1E3254 !important;
+  --shiki-token-string-expression: #0E8758 !important;
+  --shiki-token-punctuation: #4C576C !important;
+  --shiki-token-link: #C90A28 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 2. 暗色模式（主战形态）：极致深黑 × 冷钢装甲 × 猩红奇点 × 银白光子
+ * ------------------------------------------------------------------------- */
+body[data-ds-dark-theme] {
+  /* 表面层：深渊黑哑光玻璃（适度通透以清晰呈现 C1 3D 代码粒子雕塑与高密度细字赛博雨） */
+  --dsw-alias-bg-base: rgba(4, 5, 8, 0.42) !important;
+  --dsw-alias-bg-l1: rgba(8, 9, 14, 0.72) !important;
+  --dsw-alias-bg-l2: rgba(12, 14, 20, 0.78) !important;
+  --dsw-alias-bg-layer-1: rgba(10, 11, 16, 0.68) !important;
+  --dsw-alias-bg-layer-2: rgba(14, 16, 22, 0.74) !important;
+  --dsw-alias-bg-layer-3: rgba(20, 22, 30, 0.80) !important;
+  --dsw-alias-bg-layer-4: rgba(24, 26, 36, 0.86) !important;
+  --dsw-alias-bg-document-preview: rgba(7, 8, 12, 0.88) !important;
+  --dsw-alias-bg-presentation-stage: rgba(5, 6, 9, 0.90) !important;
+  --dsw-alias-hovercard-bg: rgba(10, 11, 16, 0.96) !important;
+  --dsw-alias-bg-module-platform: rgba(9, 10, 14, 0.72) !important;
+  --dsw-alias-bg-multi-select: rgba(9, 10, 14, 0.72) !important;
+  --dsw-alias-bg-overlay: rgba(9, 10, 14, 0.97) !important;
+  --dsw-alias-bg-skeleton: rgba(172, 184, 204, 0.07) !important;
+  --dsw-alias-bg-mask-1: rgba(0, 0, 0, 0.56) !important;
+  --dsw-alias-bg-mask-2: rgba(0, 0, 0, 0.26) !important;
+  --dsw-alias-bg-mask-3: rgba(0, 0, 0, 0.54) !important;
+  --dsw-alias-bg-mask-photo: rgba(0, 0, 0, 0.92) !important;
+  --dsw-alias-bg-mask-drop: rgba(16, 18, 26, 0.78) !important;
+  --dsw-alias-bg-document-selection: rgba(255, 30, 60, 0.30) !important;
+
+  --dsw-specific-sidebar-fill: rgba(6, 7, 10, 0.62) !important;
+  --dsw-specific-sidebar-glass-fill: rgba(8, 9, 14, 0.72) !important;
+  --dsw-specific-sidebar-glass-hover: rgba(255, 30, 60, 0.14) !important;
+  --dsw-specific-sidebar-glass-collapsed-fill: rgba(8, 9, 14, 0.78) !important;
+  --dsw-specific-sidebar-glass-collapsed-hover: rgba(255, 30, 60, 0.18) !important;
+  --dsw-specific-sidebar-nav-item-active: rgba(255, 30, 60, 0.15) !important;
+  --dsw-specific-sidebar-nav-item-active-accent: #FF1E3C !important;
+  --dsw-specific-sidebar-tint: rgba(6, 7, 10, 0.76) !important;
+  --dsw-specific-sidebar-wash-top: rgba(6, 7, 10, 0.92) !important;
+  --dsw-specific-sidebar-wash-top-clear: rgba(6, 7, 10, 0) !important;
+  --dsw-specific-sidebar-wash-bottom: rgba(6, 7, 10, 0.92) !important;
+  --dsw-specific-sidebar-wash-bottom-clear: rgba(6, 7, 10, 0) !important;
+  --dsw-specific-sidebar-right-flash: rgba(255, 30, 60, 0.24) !important;
+  --dsw-specific-guide-hero: rgba(10, 11, 16, 0.84) !important;
+  --dsw-specific-file-upload-track: rgba(255, 30, 60, 0.22) !important;
+  --dsw-specific-selector: rgba(172, 184, 204, 0.07) !important;
+  --dsw-specific-bubble: rgba(22, 13, 17, 0.80) !important;
+  --dsw-specific-bubble-highlight: rgba(255, 30, 60, 0.16) !important;
+  --dsw-specific-input-major: rgba(9, 10, 15, 0.78) !important;
+  --dsw-specific-login-input: rgba(9, 10, 15, 0.86) !important;
+  --dsw-specific-tip: rgba(12, 13, 18, 0.86) !important;
+  --dsw-specific-menu: rgba(9, 10, 14, 0.96) !important;
+  --dsw-menu-surface-fill: rgba(9, 10, 14, 0.96) !important;
+
+  /* 正文文字：高对比冷金属银白（护眼，大段正文绝不染红） */
+  --dsw-alias-label-primary: #EEF2F7 !important;
+  --dsw-alias-label-primary-bluish: #F6F9FD !important;
+  --dsw-alias-label-primary-dimmed: #D8DFE9 !important;
+  --dsw-alias-label-primary-foreground: #040508 !important;
+  --dsw-alias-label-primary-inverted: #0B0D12 !important;
+  --dsw-alias-label-secondary: #B2BCCB !important;
+  --dsw-alias-label-tertiary: #828DA0 !important;
+  --dsw-alias-label-caption: #636E80 !important;
+  --dsw-alias-label-dimmed: #495262 !important;
+  --dsw-alias-label-document-preview: #CED6E3 !important;
+  --dsw-alias-label-shimmer: rgba(220, 232, 250, 0.45) !important;
+
+  /* 边框：拉丝冷钢灰 */
+  --dsw-alias-border-inverted: rgba(190, 204, 224, 0.08) !important;
+  --dsw-alias-border-inverted2: rgba(190, 204, 224, 0.11) !important;
+  --dsw-alias-border-l1: rgba(172, 184, 204, 0.09) !important;
+  --dsw-alias-border-l2: rgba(172, 184, 204, 0.16) !important;
+  --dsw-alias-border-l2-darkmode-thin: rgba(172, 184, 204, 0.10) !important;
+  --dsw-alias-border-l3: rgba(190, 204, 224, 0.22) !important;
+  --dsw-alias-border-l4: rgba(255, 30, 60, 0.34) !important;
+  --dsw-alias-border-selected: rgba(255, 30, 60, 0.65) !important;
+  --dsw-alias-appearance-selected-border: #FF1E3C !important;
+  --dsw-alias-onboarding-accent: #FF1E3C !important;
+  --dsw-alias-button-tool-bar-fill: rgba(16, 18, 26, 0.76) !important;
+  --dsw-alias-button-tool-bar-hover: rgba(255, 30, 60, 0.18) !important;
+
+  /* 强调色：Ark 猩红 × Delta 钛白 */
+  --dsw-alias-brand-primary: #EDF2F8 !important;
+  --dsw-alias-brand-primary-invert: #EDF2F8 !important;
+  --dsw-alias-brand-primary-new-colorprimary-new-color: #FF3856 !important;
+  --dsw-alias-brand-text: #FF526C !important;
+  --dsw-alias-link: #FF5C75 !important;
+  --dsw-alias-state-business-primary: #FF3856 !important;
+  --dsw-alias-state-business-tertiary: rgba(255, 30, 60, 0.16) !important;
+  --dsw-alias-button-primary-fill: #EDF2F8 !important;
+  --dsw-alias-button-primary-hover: #FFFFFF !important;
+  --dsw-alias-button-primary-dimmed: rgba(237, 242, 248, 0.72) !important;
+  --dsw-alias-button-info-fill: #FF2A48 !important;
+  --dsw-alias-button-info-hover: #FF4D68 !important;
+  --dsw-alias-button-contrast-fill: #EDF2F8 !important;
+  --dsw-alias-button-elevated-fill: rgba(20, 22, 30, 0.84) !important;
+  --dsw-alias-button-floating-fill: rgba(12, 13, 19, 0.80) !important;
+  --dsw-alias-button-floating-hover: rgba(22, 24, 34, 0.94) !important;
+  --dsw-alias-button-ghost-active-border: rgba(255, 36, 68, 0.52) !important;
+  --dsw-alias-button-ghost-active-fill: rgba(255, 30, 60, 0.14) !important;
+  --dsw-alias-button-ghost-active-hover: rgba(255, 30, 60, 0.22) !important;
+  --dsw-focus-ring-color: #FF1E3C !important;
+
+  --dsw-alias-interactive-bg-hover: rgba(190, 204, 224, 0.08) !important;
+  --dsw-alias-interactive-bg-active: rgba(190, 204, 224, 0.14) !important;
+  --dsw-alias-interactive-bg-hover-accent: rgba(255, 30, 60, 0.18) !important;
+  --dsw-alias-interactive-bg-hover-danger: rgba(255, 30, 60, 0.24) !important;
+  --dsw-alias-interactive-bg-hover-solid: rgba(190, 204, 224, 0.12) !important;
+
+  /* 状态色 */
+  --dsw-alias-state-error-primary: #FF4D6A !important;
+  --dsw-alias-state-error-secondary: #FF8599 !important;
+  --dsw-alias-state-success-primary: #5CE0A8 !important;
+  --dsw-alias-state-success-secondary: #90EFC6 !important;
+  --dsw-alias-state-success-tertiary: rgba(92, 224, 168, 0.18) !important;
+  --dsw-alias-state-warn-primary: #F5B95A !important;
+  --dsw-alias-state-warn-secondary: #F8D08B !important;
+  --dsw-alias-state-warn-label: #F5B95A !important;
+  --dsw-alias-state-warn-tertiary: rgba(245, 185, 90, 0.18) !important;
+  --dsw-alias-state-idle-primary: #556072 !important;
+
+  /* Markdown / 代码块 / diff */
+  --dsw-alias-markdown-code-block: rgba(4, 5, 8, 0.82) !important;
+  --dsw-alias-markdown-code-block-banner: rgba(12, 13, 18, 0.90) !important;
+  --dsw-alias-markdown-inline-code: rgba(255, 42, 72, 0.14) !important;
+  --dsw-alias-markdown-code-segment-selected: rgba(34, 20, 26, 0.78) !important;
+  --dsw-alias-markdown-code-segment-unselected: rgba(10, 11, 16, 0.72) !important;
+  --dsw-alias-markdown-citation: rgba(30, 16, 22, 0.68) !important;
+  --dsw-alias-markdown-placeholder: rgba(9, 10, 14, 0.72) !important;
+  --dsw-alias-markdown-tag: rgba(255, 42, 72, 0.12) !important;
+  --dsw-alias-code-diff-added: rgba(92, 224, 168, 0.12) !important;
+  --dsw-alias-code-diff-deleted: rgba(255, 42, 72, 0.14) !important;
+  --dsw-alias-file-diff-added-bg: rgba(92, 224, 168, 0.14) !important;
+  --dsw-alias-file-diff-added-gutter: rgba(92, 224, 168, 0.08) !important;
+  --dsw-alias-file-diff-added-marker: #5CE0A8 !important;
+  --dsw-alias-file-diff-deleted-bg: rgba(255, 42, 72, 0.14) !important;
+  --dsw-alias-file-diff-deleted-gutter: rgba(255, 42, 72, 0.08) !important;
+  --dsw-alias-file-diff-deleted-marker: #FF4D6A !important;
+
+  --dsw-alias-menu-icon: #CFD8E6 !important;
+  --dsw-alias-menu-group-header-fill: rgba(9, 10, 14, 0.96) !important;
+  --dsw-alias-scrollbar-bg-l1: rgba(156, 170, 192, 0.18) !important;
+  --dsw-alias-scrollbar-bg-l2: rgba(156, 170, 192, 0.24) !important;
+  --dsw-alias-scrollbar-hover-l1: rgba(255, 36, 68, 0.42) !important;
+  --dsw-alias-scrollbar-hover-l2: rgba(255, 36, 68, 0.54) !important;
+  --dsw-alias-toast-bg: rgba(236, 241, 248, 0.96) !important;
+  --dsw-alias-toast-label: #050608 !important;
+  --dsw-alias-tooltip-bg: rgba(236, 241, 248, 0.97) !important;
+  --dsw-alias-tooltip-key-bg: rgba(6, 7, 10, 0.18) !important;
+  --dsw-alias-switch-thumb: #F2F6FC !important;
+  --dsw-alias-turn-trigger-bg: rgba(14, 16, 22, 0.70) !important;
+  --dsw-alias-turn-trigger-bg-hover: rgba(24, 26, 36, 0.86) !important;
+
+  /* static 阶梯：冷钢钛灰 #040508..#F4F7FC */
+  --dsw-static-neutral-bluish-00: #F4F7FC !important;
+  --dsw-static-neutral-bluish-1000: #040508 !important;
+  --dsw-static-neutral-bluish-50: #ECEFF6 !important;
+  --dsw-static-neutral-bluish-60: #DEE4EE !important;
+  --dsw-static-neutral-bluish-75: #CDD5E2 !important;
+  --dsw-static-neutral-bluish-100: #B8C2D4 !important;
+  --dsw-static-neutral-bluish-150: #A2AEC2 !important;
+  --dsw-static-neutral-bluish-200: #8D99AE !important;
+  --dsw-static-neutral-bluish-300: #758298 !important;
+  --dsw-static-neutral-bluish-400: #5E6A80 !important;
+  --dsw-static-neutral-bluish-500: #4C566A !important;
+  --dsw-static-neutral-bluish-600: #3B4354 !important;
+  --dsw-static-neutral-bluish-700: #2C3341 !important;
+  --dsw-static-neutral-bluish-750: #232834 !important;
+  --dsw-static-neutral-bluish-800: #1B202A !important;
+  --dsw-static-neutral-bluish-850: #141820 !important;
+  --dsw-static-neutral-bluish-875: #0F1218 !important;
+  --dsw-static-neutral-bluish-900: #0B0D12 !important;
+  --dsw-static-neutral-bluish-950: #040508 !important;
+
+  /* 品牌阶梯：猩红/钢红 */
+  --dsw-static-deepseek-400: #FF5C75 !important;
+  --dsw-static-deepseek-450: #FF3856 !important;
+  --dsw-static-deepseek-500: #E01A38 !important;
+  --dsw-static-deepseek-600: #B0102A !important;
+
+  /* shiki 语法色（冷银 + 猩红关键词 + 琥珀参数 + 暗青字符串） */
+  --shiki-token-constant: #B8DCFF !important;
+  --shiki-token-string: #8CE0C3 !important;
+  --shiki-token-comment: #667084 !important;
+  --shiki-token-keyword: #FF4D6A !important;
+  --shiki-token-parameter: #E8B87D !important;
+  --shiki-token-function: #DCE8FA !important;
+  --shiki-token-string-expression: #A6ECD2 !important;
+  --shiki-token-punctuation: #9AA5B8 !important;
+  --shiki-token-link: #FF6B81 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 3. 桌面端外壳（DSH Desktop / Electron）适配，避免多层半透明叠加变暗
+ * ------------------------------------------------------------------------- */
+body:is([data-dsh-desktop-mode="advanced"], [data-dsh-desktop-mode="extended"]) .dshDesktopFrame {
+  background: var(--dsw-alias-bg-base) !important;
+}
+body:is([data-dsh-desktop-mode="advanced"], [data-dsh-desktop-mode="extended"]) .dshDesktopSidebarSurface {
+  --dsw-specific-sidebar-fill: transparent !important;
+}
+body:is([data-dsh-desktop-mode="advanced"], [data-dsh-desktop-mode="extended"]) :is(
+  .dshDesktopSidebarSurface,
+  .dshDesktopConversationSurface,
+  .dshDesktopDetailsSurface,
+  .dshDesktopMacCaptionRow,
+  .dshDesktopWindowsCaptionRow,
+  .dshDesktopConversationSurface > *,
+  .dshDesktopDetailsSurface > *
+) {
+  background: transparent !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. 字体与金属流动标题
+ * ------------------------------------------------------------------------- */
+body {
+  --dsh-font-family-text: "Bahnschrift", "Segoe UI Variable Text", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif !important;
+  --dsh-font-family-code: "Cascadia Code", "Cascadia Mono", "Consolas", ui-monospace, monospace !important;
+  --dsh-font-family-brand: "Bahnschrift SemiBold", "Bahnschrift", "Segoe UI", system-ui, sans-serif !important;
+}
+
+button svg,
+a svg,
+[role="button"] svg,
+[class*="icon"] svg {
+  transition: opacity 0.18s ease;
+}
+button:hover svg,
+a:hover svg,
+[role="button"]:hover svg {
+  opacity: 0.88;
+}
+
+/* 仅对对话内正文大标题给克制冷钛白，不再用全局 [class*="brand"] 透明字 + drop-shadow 误伤原生 HARNESS SVG 或拖慢插件页重绘 */
+body[data-ds-dark-theme] [data-chat-flow] h1,
+body[data-ds-dark-theme] [data-chat-flow] h2,
+body[data-ds-dark-theme] [data-chat-flow] h3 {
+  color: #EEF3FA;
+  letter-spacing: 0.01em;
+}
+
+[class*="numeric"],
+code,
+pre,
+kbd {
+  --dsh-font-family-code: "Cascadia Code", "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+ * 5. 机械装甲组件精修（侧栏 / 输入框 / 气泡 / 代码块 / 滚动条）
+ * ------------------------------------------------------------------------- */
+
+/* 侧栏：深渊曜石底 + 左上猩红单眼光晕 + 右缘冷钢双线发丝边 */
+body[data-ds-dark-theme] [class*="sidebarCol"] {
+  background:
+    radial-gradient(120% 42% at 12% 0%, rgba(255, 24, 56, 0.14) 0%, rgba(255, 24, 56, 0) 60%),
+    linear-gradient(180deg, rgba(6, 7, 10, 0.94) 0%, rgba(5, 6, 9, 0.88) 50%, rgba(4, 4, 7, 0.96) 100%) !important;
+  box-shadow:
+    inset -1px 0 0 rgba(190, 206, 228, 0.12),
+    inset -22px 0 40px -38px rgba(255, 24, 56, 0.65);
+}
+
+/* 输入框：哑光暗黑装甲 + 硬朗 10px 切角感 + Delta 银白顶轨 + 聚焦猩红锁定 */
+body[data-ds-dark-theme] [data-composer-card] {
+  background:
+    radial-gradient(110% 110% at 92% 0%, rgba(255, 30, 60, 0.08) 0%, rgba(255, 30, 60, 0) 58%),
+    linear-gradient(180deg, rgba(14, 16, 22, 0.96) 0%, rgba(7, 8, 12, 0.98) 100%) !important;
+  border: 1px solid rgba(176, 190, 212, 0.22) !important;
+  border-radius: 10px !important;
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(215, 230, 250, 0.16) !important;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+body[data-ds-dark-theme] [data-composer-card]:focus-within {
+  border-color: rgba(255, 30, 60, 0.65) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 30, 60, 0.18),
+    0 16px 36px rgba(0, 0, 0, 0.52),
+    0 0 24px rgba(255, 20, 50, 0.14),
+    inset 0 1px 0 rgba(255, 92, 117, 0.24) !important;
+}
+[data-composer-input] {
+  caret-color: #FF2442;
+}
+
+/* 用户气泡：冷钢曜石板 + 左缘猩红光子导轨 */
+body[data-ds-dark-theme] [data-message-bubble] {
+  background:
+    linear-gradient(135deg, rgba(255, 30, 60, 0.09) 0%, rgba(16, 18, 26, 0.90) 48%, rgba(10, 11, 16, 0.92) 100%) !important;
+  border: 1px solid rgba(176, 190, 212, 0.18) !important;
+  border-radius: 10px 10px 3px 10px !important;
+  box-shadow:
+    inset 2px 0 0 rgba(255, 30, 60, 0.72),
+    inset 0 1px 0 rgba(220, 232, 250, 0.10),
+    0 8px 22px rgba(0, 0, 0, 0.30) !important;
+}
+
+/* 代码块与文本选中 */
+body[data-ds-dark-theme] [data-chat-flow] pre {
+  background: rgba(4, 5, 8, 0.86) !important;
+  border: 1px solid rgba(176, 190, 212, 0.15) !important;
+  border-radius: 8px !important;
+}
+::selection {
+  background: rgba(255, 30, 60, 0.34);
+  color: #FFFFFF;
+}
+
+/* 细滚动条：冷钢灰 → 悬停猩红钢光 */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 170, 192, 0.28);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(255, 36, 68, 0.62), rgba(180, 198, 224, 0.42));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+/* New Session 备用原生样式（无覆盖层时） */
+.delta-cta {
+  position: relative !important;
+  overflow: hidden !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(255, 34, 66, 0.52) !important;
+  background: linear-gradient(135deg, #171A23 0%, #0C0E14 58%, #1F070E 100%) !important;
+  box-shadow: inset 3px 0 0 #FF1E3C, 0 8px 22px rgba(0, 0, 0, 0.46) !important;
+  color: #F2F6FC !important;
+  font-family: "Bahnschrift", "Segoe UI Variable", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+}
+.delta-cta svg {
+  color: #FF3B57 !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 6. DSH 0.3.0-rc.2 深度结构化装甲 UI（消除默认鲸鱼 / 重塑卡片、侧栏、会话与面板）
+ * ------------------------------------------------------------------------- */
+
+/* 隐藏首页默认像素鲸鱼背景画布，让裂界三角大水印与双流字符雨完全接管 */
+canvas[class*="PixelWhale"],
+[class*="PixelWhale"] canvas,
+[class*="pixelWhale"] {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 侧栏当前激活会话项：硬朗 6px 切角 + 左侧 2px 猩红光轨 + 暗红冷钢底 */
+body[data-ds-dark-theme] [data-sidebar-drawer] [data-active="true"],
+body[data-ds-dark-theme] [class*="sidebarCol"] [data-active="true"],
+body[data-ds-dark-theme] [class*="sidebarCol"] [aria-current="page"],
+body[data-ds-dark-theme] [data-slot="sidebar.session.action"][data-active="true"] {
+  background: linear-gradient(90deg, rgba(255, 30, 60, 0.20) 0%, rgba(16, 18, 26, 0.78) 65%, rgba(10, 12, 18, 0.68) 100%) !important;
+  border: 1px solid rgba(255, 30, 60, 0.36) !important;
+  border-radius: 6px !important;
+  box-shadow: inset 2px 0 0 #FF1E3C, 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* 推理过程 / 工具调用 / 任务卡片：曜石冷钢装甲卡 + 左缘猩红能量边 */
+body[data-ds-dark-theme] [data-chat-group-part="reasoning"],
+body[data-ds-dark-theme] [data-chat-flow-kind="turn-process"] > div,
+body[data-ds-dark-theme] [data-kind="tool"],
+body[data-ds-dark-theme] [data-kind="subtool"] {
+  background: linear-gradient(160deg, rgba(12, 14, 21, 0.86) 0%, rgba(7, 8, 12, 0.90) 100%) !important;
+  border: 1px solid rgba(176, 190, 212, 0.16) !important;
+  border-left: 2px solid rgba(255, 30, 60, 0.62) !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(220, 232, 250, 0.08), 0 8px 20px rgba(0, 0, 0, 0.26) !important;
+}
+
+/* 代码块顶部银白发丝高光 + 深渊黑底 */
+body[data-ds-dark-theme] [data-chat-flow] pre {
+  box-shadow: inset 0 1px 0 rgba(215, 230, 250, 0.14), 0 10px 26px rgba(0, 0, 0, 0.42) !important;
+}
+
+/* 输入框进一步强化为硬朗 Delta × Ark-Zero 控制台底座 */
+body[data-ds-dark-theme] [data-composer-card] {
+  border-radius: 10px !important;
+  border-color: rgba(176, 190, 212, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(220, 236, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 30, 60, 0.18),
+    0 18px 42px rgba(0, 0, 0, 0.56) !important;
+}
+body[data-ds-dark-theme] [data-composer-card]:focus-within {
+  border-color: rgba(255, 30, 60, 0.72) !important;
+  box-shadow:
+    0 0 0 2px rgba(255, 30, 60, 0.22),
+    0 0 28px rgba(255, 20, 52, 0.18),
+    0 20px 44px rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 110, 130, 0.30) !important;
+}
+
+/* 用户气泡强化：左缘高对比猩红光轨 + 冷钢倒角 */
+body[data-ds-dark-theme] [data-message-bubble],
+body[data-ds-dark-theme] [data-chat-flow-kind="user"] [data-message-bubble] {
+  border-radius: 8px 8px 2px 8px !important;
+  border: 1px solid rgba(176, 190, 212, 0.22) !important;
+  box-shadow:
+    inset 2px 0 0 #FF1E3C,
+    inset 0 1px 0 rgba(220, 232, 250, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* 弹窗 / 下拉菜单 / 右侧活动面板统一硬朗装甲边框 */
+body[data-ds-dark-theme] [role="dialog"],
+body[data-ds-dark-theme] [role="menu"],
+body[data-ds-dark-theme] [role="listbox"],
+body[data-ds-dark-theme] [data-session-panel="overlay"] {
+  border-color: rgba(176, 190, 212, 0.22) !important;
+  border-radius: 8px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(220, 236, 255, 0.14),
+    0 20px 48px rgba(0, 0, 0, 0.68) !important;
+}
+
+/* ---------------------------------------------------------------------------
+ * 7. 无边框 Windows 标题栏、全屏边到边、底边去断层与硬朗切角按钮精修
+ * ------------------------------------------------------------------------- */
+
+/* 无边框标题栏：.frame 自身透明以免遮挡底层机甲核/赛博雨，仅顶部 34px ::before 统一纯色 #030406 与右上角 — □ ✕ 100% 无缝融合（彻底去掉底缘多余灰/红双边线） */
+html[data-windows-titlebar] body[data-ds-dark-theme] :has(> [class*="sidebarCol"]) {
+  background: transparent !important;
+}
+html[data-windows-titlebar] body[data-ds-dark-theme] :has(> [class*="sidebarCol"])::before {
+  background: #030406 !important;
+  box-shadow: none !important;
+  border: none !important;
+  z-index: 20 !important;
+}
+html[data-windows-titlebar] body[data-ds-dark-theme] :has(> [class*="sidebarCol"]) > [class*="centerCol"] {
+  background: transparent !important;
+  border-top: none !important;
+  border-radius: 0 !important;
+  corner-shape: initial !important;
+}
+html[data-windows-titlebar] body[data-ds-dark-theme] [class*="sidebarCol"] {
+  border-top: none !important;
+}
+html[data-windows-titlebar][data-fullscreen] {
+  --dsh-windows-titlebar-height: 0px !important;
+}
+html[data-windows-titlebar][data-fullscreen] body[data-ds-dark-theme] :has(> [class*="sidebarCol"])::before {
+  height: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 侧栏右边缘全高统一发丝边 + 底部输入框底垫平滑渐隐（消除水平断层） */
+body[data-ds-dark-theme] [class*="sidebarCol"] {
+  border-right: 1px solid rgba(176, 190, 212, 0.12) !important;
+}
+body[data-ds-dark-theme] [class*="composerSeat"] {
+  background: linear-gradient(
+    180deg,
+    rgba(5, 6, 9, 0) 0px,
+    rgba(5, 6, 9, 0.48) 28px,
+    rgba(5, 6, 9, 0.72) 100%
+  ) !important;
+}
+
+/* 输入框底部按钮：Antigravity 式 CNC 精密 6px-7px 圆角机械键（去圆润泡泡，也无生硬锯齿切角） */
+body[data-ds-dark-theme] [data-composer-card] button[class*="primary"] {
+  border-radius: 7px !important;
+  corner-shape: initial !important;
+  clip-path: none !important;
+  border: 1px solid rgba(255, 118, 138, 0.42) !important;
+  background: linear-gradient(180deg, #E81C3A 0%, #B00A24 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 224, 232, 0.30),
+    0 4px 14px rgba(255, 20, 52, 0.28) !important;
+  transition: filter 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+body[data-ds-dark-theme] [data-composer-card] button[class*="primary"]:hover:not(:disabled) {
+  filter: brightness(1.10);
+  border-color: rgba(255, 148, 166, 0.65) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 238, 0.42),
+    0 6px 18px rgba(255, 24, 56, 0.44) !important;
+}
+body[data-ds-dark-theme] [data-composer-card] button[class*="add"] {
+  border-radius: 6px !important;
+  corner-shape: initial !important;
+  border: 1px solid rgba(176, 190, 212, 0.18) !important;
+  background: rgba(18, 21, 30, 0.88) !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+body[data-ds-dark-theme] [data-composer-card] button[class*="add"]:hover:not(:disabled) {
+  border-color: rgba(255, 48, 78, 0.56) !important;
+  background: rgba(28, 18, 25, 0.92) !important;
+}
+body[data-ds-dark-theme] [data-composer-card] button:not([class*="primary"]):not([class*="add"]) {
+  border-radius: 6px !important;
+  corner-shape: initial !important;
+}
+
+/* 顶部折叠态侧栏按钮同步 Antigravity 6px 精密圆角 */
+html[data-windows-titlebar] body[data-ds-dark-theme] [class*="sidebarCol"] [class*="toggle"],
+html[data-windows-titlebar] body[data-ds-dark-theme] [class*="sidebarCol"] [class*="collapsed"] [class*="newSession"] {
+  border-radius: 6px !important;
+}

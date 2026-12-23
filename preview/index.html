@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="description" content="DELTA // Ark-Zero — a fan-made dark terminal UI design system: obsidian surfaces, cold-steel structure and one crimson signal.">
+  <title>DELTA // Ark-Zero — Dark Terminal Design System</title>
+  <link rel="icon" type="image/png" href="../assets/icon-ark-64.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="atmosphere" aria-hidden="true"></div>
+  <canvas id="glyph-rain" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="DELTA Ark-Zero — back to top">
+        <img src="../assets/icon-ark-64.png" alt="" width="30" height="30">
+        <span class="brand-word">DELTA <i>//</i> <b>ARK-ZERO</b></span>
+      </a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a href="#thesis">Thesis</a>
+        <a href="#interface">Interface</a>
+        <a href="#palette">Palette</a>
+        <a href="#typography">Type</a>
+        <a href="#craft">Craft</a>
+        <a href="#telemetry">Telemetry</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to the titanium light theme">
+          <span class="theme-toggle-mark" aria-hidden="true">◐</span>
+          <span id="themeToggleLabel">TITANIUM</span>
+        </button>
+        <a class="github-link" href="https://github.com/vosski064/delta-ark-ui" target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ───────────────────────────── HERO ───────────────────────────── -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-mark" aria-hidden="true">◈</span>
+          UI DESIGN SYSTEM
+          <span class="sep" aria-hidden="true">/</span>
+          FAN-MADE STUDY
+          <span class="sep" aria-hidden="true">/</span>
+          2026
+        </p>
+
+        <h1 id="heroTitle">
+          <span class="hero-line line-obsidian">Obsidian<span class="punct">.</span></span>
+          <span class="hero-line">Cold <span class="steel">steel</span><span class="punct">.</span></span>
+          <span class="hero-line">One <span class="crimson">crimson</span></span>
+          <span class="hero-line">signal<span class="punct">.</span></span>
+        </h1>
+
+        <p class="hero-lede">
+          DELTA // Ark-Zero turns a chat workspace into an armoured terminal — translucent
+          obsidian over a crimson singularity, structured by cold steel and lit by one hot accent.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-photon" href="#interface">Explore the system <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-ghost" href="https://vosski064.github.io/delta-ark-ui/" target="_blank" rel="noopener noreferrer">Live preview <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <ul class="hero-meta" aria-label="System facts">
+          <li><strong>02</strong><span>Modes<br>dark · light</span></li>
+          <li><strong>153</strong><span>Semantic<br>aliases</span></li>
+          <li><strong>00</strong><span>Runtime<br>dependencies</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="emblem-wrap">
+          <div class="emblem-halo"></div>
+          <div class="emblem-ring ring-outer"></div>
+          <div class="emblem-ring ring-inner"></div>
+          <div class="emblem-ticks"></div>
+          <div class="emblem-orbit"><span class="orbit-node"></span></div>
+          <img class="emblem-core" src="../assets/delta-ark-mark-plain.svg" alt="" width="256" height="256">
+          <div class="emblem-spec spec-a"><span>CHASSIS</span><strong>Δ / 555</strong></div>
+          <div class="emblem-spec spec-b"><span>CORE</span><strong>ARK / ZERO</strong></div>
+          <div class="emblem-spec spec-c"><span>SIGNAL</span><strong class="red">98.4%</strong></div>
+          <div class="emblem-readout"><span class="led"></span> PHOTON STREAM STABLE <span class="dim">// DEMO FEED</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── THESIS ───────────────────────────── -->
+    <section class="section" id="thesis" aria-labelledby="thesisTitle">
+      <div class="section-head">
+        <p class="kicker">01 <span>/</span> Thesis</p>
+        <h2 id="thesisTitle">Armour for attention.</h2>
+        <p class="section-lede">
+          A work surface should feel like a cockpit, not a candy store. The system uses value,
+          hairlines and a single signal colour to build hierarchy — and keeps the reading plane quiet.
+        </p>
+      </div>
+
+      <div class="thesis-grid">
+        <article class="thesis-card">
+          <span class="card-index">01</span>
+          <div class="card-glyph" aria-hidden="true">◐</div>
+          <h3>Obsidian</h3>
+          <p>Depth comes from layered translucency and low-chroma nebula light — never from flat grey blocks.</p>
+          <span class="card-token">#030305 <i>→</i> #14161E</span>
+        </article>
+        <article class="thesis-card">
+          <span class="card-index">02</span>
+          <div class="card-glyph glyph-steel" aria-hidden="true">Δ</div>
+          <h3>Cold steel</h3>
+          <p>Hairline borders, inner top highlights and precise radii do the structural work. Metal is a highlight, not a texture pack.</p>
+          <span class="card-token">#A8B6CC <i>→</i> #D2E8FF</span>
+        </article>
+        <article class="thesis-card">
+          <span class="card-index">03</span>
+          <div class="card-glyph glyph-red" aria-hidden="true">◆</div>
+          <h3>Crimson signal</h3>
+          <p>A single hot accent marks focus, action and state. If everything glows, nothing is important.</p>
+          <span class="card-token">#FF1E3C <i>→</i> #9A0019</span>
+        </article>
+      </div>
+
+      <blockquote class="manifesto">
+        “The screen should feel armed — precise, composed and ready — not merely decorated.”
+      </blockquote>
+    </section>
+
+    <!-- ───────────────────────────── INTERFACE ───────────────────────────── -->
+    <section class="section section-wide" id="interface" aria-labelledby="interfaceTitle">
+      <div class="section-head">
+        <p class="kicker">02 <span>/</span> Interface</p>
+        <h2 id="interfaceTitle">Anatomy of an armoured workspace.</h2>
+        <p class="section-lede">
+          A three-zone desktop composition: a deep-glass session rail, a calm reading column, and a
+          fixed telemetry corner. Every panel is built from the same obsidian, steel and crimson grammar.
+        </p>
+      </div>
+
+      <div class="shell-frame">
+        <div class="shell-window" role="img" aria-label="Stylised preview of the DELTA Ark-Zero desktop interface (demo content).">
+          <div class="winbar">
+            <div class="winbar-brand"><span class="delta-glyph">Δ</span> DELTA <em>//</em> WORKSPACE</div>
+            <div class="winbar-center">THREAD 014 <span>·</span> OBSIDIAN <span>·</span> SIGNAL 98%</div>
+            <div class="winbar-ctl" aria-hidden="true"><span>—</span><span>□</span><span>×</span></div>
+          </div>
+
+          <div class="winbody">
+            <aside class="mock-sidebar">
+              <div class="mock-brand">
+                <img src="../assets/delta-ark-mark-plain.svg" alt="" width="34" height="34">
+                <div><b>DELTA</b><small>ARK-ZERO EDITION</small></div>
+              </div>
+              <div class="mock-new"><span class="plus">＋</span><span>New session</span><kbd>⌘N</kbd></div>
+              <div class="mock-nav">
+                <div class="mock-nav-item active"><span>◈</span> Overview</div>
+                <div class="mock-nav-item"><span>◇</span> Design system</div>
+                <div class="mock-nav-item"><span>△</span> Components</div>
+                <div class="mock-nav-item"><span>⌁</span> Automation tasks</div>
+              </div>
+              <div class="mock-label">Sessions <span>04</span></div>
+              <div class="mock-sessions">
+                <div class="mock-session active">Design review — dark mode<small>ACTIVE · 14:03</small></div>
+                <div class="mock-session">Composer states — contrast pass<small>YESTERDAY</small></div>
+                <div class="mock-session">Emblem geometry notes<small>DEC 21</small></div>
+                <div class="mock-session">Telemetry fold animation<small>DEC 19</small></div>
+              </div>
+              <div class="mock-sb-foot"><span class="led"></span> SYSTEM ARMED <span>v1.0</span></div>
+            </aside>
+
+            <div class="mock-main">
+              <div class="mock-thread-head">
+                <div>
+                  <p class="mock-crumb">Workspace <span>/</span> Theme <span>/</span> Delta-Ark</p>
+                  <h4>Design review — dark mode</h4>
+                </div>
+                <div class="mock-head-chips"><span class="mock-chip red">OBSIDIAN</span><span class="mock-chip">v1.0</span></div>
+              </div>
+
+              <div class="mock-chat">
+                <div class="mock-msg user">
+                  <p>The composer should feel armed, not loud. Keep the body copy neutral.</p>
+                  <span class="mock-msg-meta">YOU <i>·</i> 14:02</span>
+                </div>
+
+                <div class="mock-process">
+                  <div class="mock-process-head"><span class="chev">▸</span> REASONING <span class="mono-dim">· 4 STEPS</span><span class="process-line"></span></div>
+                  <p>Reviewing 153 semantic aliases. Crimson is reserved for focus, action and state. Body copy stays cold silver.</p>
+                </div>
+
+                <div class="mock-msg assistant">
+                  <p>Focus now arrives in two layers — a cold-steel top highlight and a crimson underglow. At rest it stays quiet; on focus, the signal takes over.</p>
+                  <div class="mock-code">
+                    <div class="mock-code-head"><span class="code-dots"><i></i><i></i><i></i></span><span>theme.css</span><span class="code-lang">CSS</span></div>
+                    <pre><code><span class="c-s">body</span>[<span class="c-a">data-ds-dark-theme</span>] [<span class="c-a">data-composer-card</span>]:focus-within {
+  <span class="c-p">border-color</span>: <span class="c-v">rgba(255, 30, 60, 0.65)</span>;
+  <span class="c-p">box-shadow</span>:
+    <span class="c-n">0 0 0 2px</span> <span class="c-v">rgba(255, 30, 60, 0.18)</span>,
+    <span class="c-n">0 18px 42px</span> <span class="c-v">rgba(0, 0, 0, 0.56)</span>,
+    <span class="c-v">inset 0 1px 0 rgba(220, 236, 255, 0.22)</span>;
+}</code></pre>
+                  </div>
+                  <span class="mock-msg-meta">DELTA <i>·</i> 14:03 <span class="marker">◆ VERIFIED</span></span>
+                </div>
+              </div>
+
+              <div class="mock-composer">
+                <span class="composer-label">MESSAGE</span>
+                <p class="composer-placeholder">Refine the focus state<span class="caret" aria-hidden="true"></span></p>
+                <div class="composer-foot">
+                  <div class="composer-tools"><span class="tool-coin plus">＋</span><span class="tool-chip">FULL ACCESS ⌄</span></div>
+                  <div class="composer-send"><span class="model-name">DELTA · FLASH <em>MAX</em></span><span class="send-coin">↑</span></div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="mock-rail">
+              <div class="rail-head"><span>SESSION FEED</span><span class="mock-chip">DEMO</span></div>
+              <h5>Signals</h5>
+              <div class="rail-rows">
+                <div><span>Contrast · copy</span><b>18.33</b></div>
+                <div><span>Contrast · signal</span><b>5.84</b></div>
+                <div><span>Tokens mapped</span><b>153</b></div>
+                <div><span>Modes</span><b>02</b></div>
+              </div>
+              <div class="rail-spark" aria-hidden="true">
+                <i style="--h:28%"></i><i style="--h:42%"></i><i style="--h:34%"></i><i style="--h:62%"></i>
+                <i style="--h:48%"></i><i style="--h:76%"></i><i style="--h:56%"></i><i style="--h:84%"></i>
+                <i style="--h:64%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:38%"></i>
+                <i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:46%"></i><i style="--h:30%"></i>
+              </div>
+              <div class="rail-hud">
+                <div class="rail-hud-title"><span class="led"></span> ARK-ZERO <span>// TELEMETRY</span></div>
+                <div class="rail-hud-k"><span>BALANCE</span><b>$42.00</b></div>
+                <div class="rail-hud-mets"><span>96K <i>TOKENS</i></span><span>73% <i>CACHE</i></span><span>1.1K <i>T/S</i></span></div>
+                <div class="rail-hud-bar"><i></i></div>
+                <div class="rail-hud-foot"><span>CTX 22%</span><span>↻ 00:06</span></div>
+              </div>
+              <p class="rail-note">Fictional data ·<br>static preview</p>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <div class="annotation-row">
+        <div><span>01</span><b>Deep-glass rail</b><p>Hairline right edge, top-left crimson bloom, active-row photon rail.</p></div>
+        <div><span>02</span><b>Quiet reading plane</b><p>Neutral silver copy on obsidian. Armour cards carry the structure.</p></div>
+        <div><span>03</span><b>Telemetry corner</b><p>Fixed instrument cluster that folds into a single strip.</p></div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── PALETTE ───────────────────────────── -->
+    <section class="section" id="palette" aria-labelledby="paletteTitle">
+      <div class="section-head">
+        <p class="kicker">03 <span>/</span> Palette</p>
+        <h2 id="paletteTitle">One hot accent. Everything else earns its place.</h2>
+        <p class="section-lede">
+          A cold, desaturated steel ramp carries surfaces and structure. Crimson is rationed to
+          signal: focus rings, active rails, links and errors. The light mode flips the metal to titanium.
+        </p>
+      </div>
+
+      <div class="palette-block">
+        <div class="palette-head"><h3>Obsidian — primary dark</h3><span>12 core tones</span></div>
+        <div class="swatch-grid">
+          <article class="swatch" style="--c:#030305; --tc:#EEF2F7">
+            <div class="swatch-chip"><span>#030305</span></div>
+            <div class="swatch-info"><strong>Void</strong><small>Canvas root</small></div>
+          </article>
+          <article class="swatch" style="--c:#080A0F; --tc:#EEF2F7">
+            <div class="swatch-chip"><span>#080A0F</span></div>
+            <div class="swatch-info"><strong>Abyss</strong><small>Base layer</small></div>
+          </article>
+          <article class="swatch" style="--c:#14161E; --tc:#EEF2F7">
+            <div class="swatch-chip"><span>#14161E</span></div>
+            <div class="swatch-info"><strong>Armour</strong><small>Raised surface</small></div>
+          </article>
+          <article class="swatch" style="--c:#A8B6CC; --tc:#050608">
+            <div class="swatch-chip"><span>#A8B6CC</span></div>
+            <div class="swatch-info"><strong>Cold steel</strong><small>Structure · icons</small></div>
+          </article>
+          <article class="swatch" style="--c:#EDF2F8; --tc:#040508">
+            <div class="swatch-chip"><span>#EDF2F8</span></div>
+            <div class="swatch-info"><strong>Photon</strong><small>Primary emphasis</small></div>
+          </article>
+          <article class="swatch" style="--c:#FF1E3C; --tc:#050608">
+            <div class="swatch-chip"><span>#FF1E3C</span></div>
+            <div class="swatch-info"><strong>Crimson core</strong><small>Focus · active rail</small></div>
+          </article>
+          <article class="swatch" style="--c:#FF3856; --tc:#050608">
+            <div class="swatch-chip"><span>#FF3856</span></div>
+            <div class="swatch-info"><strong>Hot signal</strong><small>Brand · hover</small></div>
+          </article>
+          <article class="swatch" style="--c:#9A0019; --tc:#FFE7EB">
+            <div class="swatch-chip"><span>#9A0019</span></div>
+            <div class="swatch-info"><strong>Singularity</strong><small>Deep red resonance</small></div>
+          </article>
+          <article class="swatch" style="--c:#5CE0A8; --tc:#05130D">
+            <div class="swatch-chip"><span>#5CE0A8</span></div>
+            <div class="swatch-info"><strong>Confirm</strong><small>Success state</small></div>
+          </article>
+          <article class="swatch" style="--c:#F5B95A; --tc:#1A1205">
+            <div class="swatch-chip"><span>#F5B95A</span></div>
+            <div class="swatch-info"><strong>Caution</strong><small>Warning state</small></div>
+          </article>
+          <article class="swatch" style="--c:#FF4D6A; --tc:#16050A">
+            <div class="swatch-chip"><span>#FF4D6A</span></div>
+            <div class="swatch-info"><strong>Fault</strong><small>Error state</small></div>
+          </article>
+          <article class="swatch" style="--c:#667084; --tc:#F4F7FC">
+            <div class="swatch-chip"><span>#667084</span></div>
+            <div class="swatch-info"><strong>Etch</strong><small>Code comments</small></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="palette-block palette-light">
+        <div class="palette-head"><h3>Smart Brain titanium — light mode</h3><span>Cool metal, ink text, dark-crimson signal</span></div>
+        <div class="swatch-grid swatch-grid-6">
+          <article class="swatch" style="--c:#E7ECF3; --tc:#0A0D14">
+            <div class="swatch-chip"><span>#E7ECF3</span></div>
+            <div class="swatch-info"><strong>Titanium</strong><small>Canvas</small></div>
+          </article>
+          <article class="swatch" style="--c:#F4F7FB; --tc:#0A0D14">
+            <div class="swatch-chip"><span>#F4F7FB</span></div>
+            <div class="swatch-info"><strong>Ceramic</strong><small>Raised surface</small></div>
+          </article>
+          <article class="swatch" style="--c:#0A0D14; --tc:#EEF2F7">
+            <div class="swatch-chip"><span>#0A0D14</span></div>
+            <div class="swatch-info"><strong>Ink</strong><small>Primary text</small></div>
+          </article>
+          <article class="swatch" style="--c:#343C4D; --tc:#F4F7FC">
+            <div class="swatch-chip"><span>#343C4D</span></div>
+            <div class="swatch-info"><strong>Graphite</strong><small>Secondary text</small></div>
+          </article>
+          <article class="swatch" style="--c:#C90A28; --tc:#FFFFFF">
+            <div class="swatch-chip"><span>#C90A28</span></div>
+            <div class="swatch-info"><strong>Smart crimson</strong><small>Signal · link</small></div>
+          </article>
+          <article class="swatch" style="--c:#0E8758; --tc:#F4FFFA">
+            <div class="swatch-chip"><span>#0E8758</span></div>
+            <div class="swatch-info"><strong>Confirm ink</strong><small>Success state</small></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="contrast-strip">
+        <div class="contrast-copy"><span>MEASURED sRGB CONTRAST</span><p>Key text pairs, tested against their own core canvases. Ratios are not a full WCAG audit.</p></div>
+        <div class="contrast-cards">
+          <div class="contrast-card"><strong>18.33<span>:1</span></strong><small>Primary text<br>#EEF2F7 on #030305</small></div>
+          <div class="contrast-card"><strong>10.74<span>:1</span></strong><small>Secondary text<br>#B2BCCB on #030305</small></div>
+          <div class="contrast-card"><strong>6.15<span>:1</span></strong><small>Tertiary text<br>#828DA0 on #030305</small></div>
+          <div class="contrast-card accent"><strong>5.84<span>:1</span></strong><small>Hot signal<br>#FF3856 on #030305</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── TYPE ───────────────────────────── -->
+    <section class="section" id="typography" aria-labelledby="typeTitle">
+      <div class="section-head">
+        <p class="kicker">04 <span>/</span> Typography</p>
+        <h2 id="typeTitle">Engineered headlines. Quiet paragraphs. Exact numbers.</h2>
+        <p class="section-lede">
+          Bahnschrift supplies a DIN-like industrial voice for display and UI. Cascadia Mono is
+          reserved for code and telemetry, with tabular numerals so columns never jitter.
+        </p>
+      </div>
+
+      <div class="type-board">
+        <div class="type-specimen">
+          <div class="type-aa" aria-hidden="true">Aa</div>
+          <div class="type-display">DELTA <span>//</span> ARK-ZERO</div>
+          <p class="type-cn">冷钢、曜石、猩红，<br>以及一道银白的光。</p>
+          <p class="type-body">
+            Focus arrives in two layers: a cold-steel highlight above and a crimson underglow below.
+            At rest the surface stays quiet. When attention is required, the signal takes over.
+          </p>
+        </div>
+        <div class="type-meta">
+          <div class="type-row">
+            <span class="type-role">Display · UI</span>
+            <strong class="type-name">Bahnschrift</strong>
+            <code>"Bahnschrift", "Segoe UI Variable", "Microsoft YaHei UI", system-ui, sans-serif</code>
+          </div>
+          <div class="type-row">
+            <span class="type-role">Code · Telemetry</span>
+            <strong class="type-name mono">Cascadia Mono</strong>
+            <code>"Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, monospace</code>
+          </div>
+          <div class="type-row type-row-inline">
+            <span class="type-role">Numeric</span>
+            <span class="numeric-sample">0123456789 <i>·</i> 18.33 <i>·</i> 96K <i>·</i> 0x1E3C</span>
+          </div>
+          <p class="type-note">System fonts only — no font binaries are redistributed. Windows supplies the named faces; other systems fall back to the generic stacks above.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── CRAFT ───────────────────────────── -->
+    <section class="section" id="craft" aria-labelledby="craftTitle">
+      <div class="section-head">
+        <p class="kicker">05 <span>/</span> Craft</p>
+        <h2 id="craftTitle">Small decisions, repeated with discipline.</h2>
+        <p class="section-lede">
+          Precision is a system, not a gradient. A tight radius ladder, one-pixel hairlines and
+          layered inset light turn ordinary controls into machined parts.
+        </p>
+      </div>
+
+      <div class="craft-grid">
+        <article class="craft-card craft-controls">
+          <div class="craft-head"><span>Controls</span><span class="mono-dim">01</span></div>
+          <div class="control-row">
+            <button class="btn btn-crimson btn-sm" type="button">Send message <span aria-hidden="true">↗</span></button>
+            <button class="btn btn-photon btn-sm" type="button">Apply changes</button>
+            <button class="btn btn-ghost btn-sm" type="button">Ghost</button>
+            <button class="btn btn-ghost btn-sm btn-icon" type="button" aria-label="Add">＋</button>
+          </div>
+          <div class="pill-row">
+            <span class="status-pill ok"><i></i> ONLINE</span>
+            <span class="status-pill signal"><i></i> SIGNAL</span>
+            <span class="status-pill warn"><i></i> CAUTION</span>
+            <span class="status-pill fault"><i></i> FAULT</span>
+          </div>
+          <p class="craft-note">Titanium carries primary actions. The crimson gradient is saved for send / execute — the one irreversible beat.</p>
+        </article>
+
+        <article class="craft-card craft-radius">
+          <div class="craft-head"><span>Radius ladder</span><span class="mono-dim">02</span></div>
+          <div class="radius-row">
+            <div class="radius-tile" style="border-radius:2px"><b>2</b><span>bubble tip</span></div>
+            <div class="radius-tile" style="border-radius:6px"><b>6</b><span>controls</span></div>
+            <div class="radius-tile" style="border-radius:8px"><b>8</b><span>panels</span></div>
+            <div class="radius-tile" style="border-radius:10px"><b>10</b><span>composer</span></div>
+          </div>
+          <p class="craft-note">Asymmetric user-bubble radius <code>8 8 2 8</code> points back at its left-edge photon rail.</p>
+        </article>
+
+        <article class="craft-card craft-code">
+          <div class="craft-head"><span>Signal tokens</span><span class="mono-dim">03</span></div>
+          <pre class="token-code"><span class="c-s">:root</span> {
+  <span class="c-p">--accent</span>: <span class="c-v">#FF1E3C</span>;
+  <span class="c-p">--accent-hot</span>: <span class="c-v">#FF3856</span>;
+  <span class="c-p">--photon</span>: <span class="c-v">#EDF2F8</span>;
+  <span class="c-p">--steel</span>: <span class="c-v">#A8B6CC</span>;
+  <span class="c-p">--focus-ring</span>: <span class="c-v">0 0 0 2px rgb(255 30 60 / .18)</span>;
+}</pre>
+          <p class="craft-note">Crimson core owns focus. Hot signal owns hover and brand text. Never swap them by accident.</p>
+        </article>
+
+        <article class="craft-card craft-bubble">
+          <div class="craft-head"><span>Message armour</span><span class="mono-dim">04</span></div>
+          <div class="demo-bubble">
+            <span class="demo-rail" aria-hidden="true"></span>
+            <p>The composer should feel armed, not loud.</p>
+            <small>USER · PHOTON RAIL</small>
+          </div>
+          <div class="demo-tool">
+            <span class="demo-led"></span><b>TOOL CALL</b><span class="mono-dim">· 12ms</span>
+            <p>Reasoning and tool cards share an 8px chassis with a 2px crimson edge.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── TELEMETRY ───────────────────────────── -->
+    <section class="section" id="telemetry" aria-labelledby="telemetryTitle">
+      <div class="telemetry-layout">
+        <div class="telemetry-copy">
+          <p class="kicker">06 <span>/</span> Telemetry</p>
+          <h2 id="telemetryTitle">Data, without the dashboard fatigue.</h2>
+          <p class="section-lede">
+            The corner instrument lives where the eye already ends a task. Folded, it is a single
+            strip. Expanded, it becomes a complete status panel — balance, throughput, cache,
+            context and session state — built from the same steel and crimson.
+          </p>
+          <ul class="tick-list">
+            <li><span>01</span> One-line folded strip keeps the composer clear.</li>
+            <li><span>02</span> Expanded panel opens into a full instrument cluster.</li>
+            <li><span>03</span> Micro-labels in mono, values in tabular numerals.</li>
+            <li><span>04</span> LEDs only signal live state — never decoration.</li>
+          </ul>
+          <p class="demo-note"><span class="mock-chip red">DEMO</span> Demo data only — not connected to a live account.</p>
+        </div>
+
+        <div class="telemetry-demo">
+          <div class="hud-frame is-open" id="hudFrame">
+            <i class="hud-corner tl"></i><i class="hud-corner tr"></i><i class="hud-corner bl"></i><i class="hud-corner br"></i>
+            <button class="hud-toggle" id="hudToggle" type="button" aria-expanded="true" aria-controls="hudExpanded">
+              <span class="hud-toggle-title"><span class="led"></span> ARK-ZERO <span>// TELEMETRY</span></span>
+              <span class="hud-toggle-sum">$42.00 <i>·</i> 1.1k T/S <i>·</i> 73% HIT <i>·</i> 22% CTX</span>
+              <span class="hud-toggle-chev" aria-hidden="true">▾</span>
+            </button>
+            <div class="hud-expanded" id="hudExpanded">
+              <div class="hud-model"><span>PROVIDER / MODEL</span><b>DELTA · FLASH <em>DEMO</em></b></div>
+              <div class="hud-balance-row">
+                <div>
+                  <span class="hud-label">BALANCE</span>
+                  <div class="hud-balance"><span>$</span>42<small>.00</small></div>
+                </div>
+                <div class="hud-topup">TOP UP <span aria-hidden="true">↗</span></div>
+              </div>
+              <div class="hud-metrics">
+                <div><span>TOKENS</span><b>96K</b></div>
+                <div><span>CACHE</span><b>73<small>%</small></b></div>
+                <div><span>SPEED</span><b>1.1k<small>T/S</small></b></div>
+                <div><span>CONTEXT</span><b>22<small>%</small></b></div>
+                <div><span>TURNS</span><b>07</b></div>
+                <div><span>STEPS</span><b>03</b></div>
+              </div>
+              <div class="hud-meter"><span class="hud-label">CACHE LOAD</span><span class="hud-meter-val">73%</span><div class="hud-meter-track"><i></i></div></div>
+              <div class="hud-meter warn"><span class="hud-label">CONTEXT</span><span class="hud-meter-val">22%</span><div class="hud-meter-track"><i></i></div></div>
+              <div class="hud-wave" id="hudWave" aria-hidden="true"></div>
+              <div class="hud-foot"><span><i class="led"></i> SESSION LIVE</span><span>UPDATED 00:06 AGO</span></div>
+            </div>
+          </div>
+          <p class="hud-caption"><span>Click the strip to fold / unfold.</span><span>DEMO TELEMETRY · STATIC VALUES</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────────── CLOSING ───────────────────────────── -->
+    <section class="closing" id="docs" aria-labelledby="closingTitle">
+      <div class="closing-panel">
+        <p class="kicker">07 <span>/</span> Take it further</p>
+        <h2 id="closingTitle">Inspect it. Fork it. <span class="crimson">Reskin it.</span></h2>
+        <p>
+          Read the full design rationale, all token mappings and the accessibility notes, then take
+          the CSS into your own DSH desktop shell. The entire preview is three dependency-free files.
+        </p>
+        <div class="closing-actions">
+          <a class="btn btn-photon" href="https://github.com/vosski064/delta-ark-ui/blob/main/docs/DESIGN_SYSTEM.md" target="_blank" rel="noopener noreferrer">Design system <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/vosski064/delta-ark-ui" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://github.com/vosski064/delta-ark-ui/blob/main/theme/delta-ark/theme.css" target="_blank" rel="noopener noreferrer">theme.css <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="closing-meta"><span>MIT LICENSE</span><span>STATIC · ZERO DEPENDENCIES</span><span>2026</span></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="brand" href="#top" aria-label="DELTA Ark-Zero — back to top">
+        <img src="../assets/icon-ark-64.png" alt="" width="28" height="28">
+        <span class="brand-word">DELTA <i>//</i> <b>ARK-ZERO</b></span>
+      </a>
+      <p class="footer-disclaimer">
+        Unofficial fan-made design study. Not affiliated with or endorsed by Toei, Ishimori Productions,
+        DeepSeek or Microsoft. Kamen Rider, DeepSeek Harness and all related marks belong to their
+        respective owners.
+      </p>
+      <p class="footer-fine"><span>© 2026 vosski064</span><span>Design &amp; code released under MIT</span></p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
